@@ -29,14 +29,22 @@ Never ask them to paste anything from that page.
 2. **Find.** Call `find_jobs`, with `newOnly` for today's new matches and the user's wishes as filters (`skills`,
    `place`, `workMode`, `level`, `payFloor`, `postedWithinDays`). A row is a preview: our reading of the job, without
    the company; its preview id is what `preview_job`, `rate_job` and `unlock_job` take. Show the best few with why
-   they fit. Both `get_status` and `find_jobs` carry `matchingOn`: the
-   skills, where the user lives and the level the matches are based on, each with where it came from. When `missing`
-   is there, tell the user what the list is showing (`listShows`, e.g. jobs at every level) and that they can set them
-   at the `setOn` link; don't fill them in yourself.
+   they fit. The list ends where jobs stop fitting the user well enough (200 at most); when it's short, `hints`
+   says what they can add for more jobs: pass each on with its link.
+   - Both `get_status` and `find_jobs` carry `matchingOn`, what the list is based on: the skills with the main ones
+     (`skills.main`), where the user lives, their level, the `role` ranked first and the `expectedSalary`. Main skills
+     with `mainSource` `suggested` and a role that is `FOUND` are Roleford's reading, not the user's choice.
+   - When `missing` is there, tell the user what the list is showing (`listShows`, e.g. jobs at every level) and that
+     they can set them at the `setOn` link; don't fill them in yourself.
+   - Read the `note`. If the matches come from a job the user picked, say so: the matched skills are that job's, so
+     don't call them the user's, and adding a CV or their skills on roleford.com makes the matches theirs. If it says
+     you keep filtering by a work mode or place they haven't saved, ask whether to save it, and call
+     `set_looking_for` only on their yes.
 3. **Look closer.** `preview_job` on the ones worth a look: why it fits, what's missing, a short description and the
    price. When it answers `employerNote`, the unlock may not name the employer (an agency or a job board posted it, or
-   the posting names none): tell the user before unlocking. Opening 100 different jobs a day is the limit, on the
-   website and in agents together. Record what the user likes or rejects with `rate_job`: it improves the next list.
+   the posting names none): tell the user before unlocking. Its `note` says when the match comes from a job the user
+   picked. Opening 100 different jobs a day is the limit, on the website and in agents together. Record what the user
+   likes or rejects with `rate_job`: it improves the next list.
 4. **Unlock.** `unlock_job` costs 10 of the user's tokens and shows everything: the company, the posting, where to
    apply and who to write to. Say so before the first unlock in a conversation; after that, unlock only as the user
    asked, within the daily limit they set (`get_status` says how many are left today).
