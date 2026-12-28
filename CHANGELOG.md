@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.5 (2026-12-28)
+
+- The `job-search` skill reads the new answers of `get_status`, `find_jobs` and `preview_job`: the main skills, role and
+  expected salary in `matchingOn`, the `hints` of a short list, and the `note` that says when the matches come from a
+  job the user picked or offers to save a work mode or place filter, which it saves only on the user's yes.
 
 ## 0.1.4 (2026-11-17)
 
